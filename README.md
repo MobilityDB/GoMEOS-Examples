@@ -22,6 +22,21 @@ folder has the name of its C program, and its program prints and writes the same
 The folder `internal` holds what several programs share: the readers of the AIS and BerlinMOD
 files and the check of an error.
 
+## Notebook
+
+[Getting started](./notebooks/01-getting-started.ipynb) reads a moving point, computes its length and
+its speed, moves it in time and clips it to a polygon. It runs in Jupyter on the kernel
+[GoNB](https://github.com/janpfeifer/gonb), with MEOS installed as below:
+
+```shell
+go install github.com/janpfeifer/gonb@v0.11.5
+go install golang.org/x/tools/cmd/goimports@v0.54.0
+go install golang.org/x/tools/gopls@v0.25.0
+export PATH="$(go env GOPATH)/bin:$PATH"
+gonb --install
+jupyter lab notebooks/01-getting-started.ipynb
+```
+
 ## Running a program
 
 The programs use the main branch of GoMEOS and MEOS built with every type family from the master

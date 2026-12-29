@@ -84,3 +84,26 @@ jobs:
         run: >-
           python3 tools/compare_examples.py --conninfo "$CONNINFO"
           "${{ steps.provision.outputs.mobilitydb-src }}"
+
+      # The kernel cuts what a cell prints into pieces as it comes, so the pieces are joined. It is
+      # built with a later Go than the programs, which go downloads
+      - name: The getting-started notebook prints what it holds
+        env:
+          GOTOOLCHAIN: auto
+        run: |
+          go install github.com/janpfeifer/gonb@v0.11.5
+          go install golang.org/x/tools/cmd/goimports@v0.54.0
+          go install golang.org/x/tools/gopls@v0.25.0
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          gonb --install
+          python3 -m venv "$RUNNER_TEMP/jupyter"
+          "$RUNNER_TEMP/jupyter/bin/pip" install nbconvert ipykernel
+          "$RUNNER_TEMP/jupyter/bin/jupyter" nbconvert --to notebook --execute \
+            --output-dir "$RUNNER_TEMP" notebooks/01-getting-started.ipynb
+          printed() {
+            jq -j '.cells[].outputs[]? | select(.name == "stdout") | .text | add' "$1"
+          }
+          printed notebooks/01-getting-started.ipynb > "$RUNNER_TEMP/held.txt"
+          printed "$RUNNER_TEMP/01-getting-started.ipynb" > "$RUNNER_TEMP/printed.txt"
+          test -s "$RUNNER_TEMP/held.txt"
+          diff "$RUNNER_TEMP/held.txt" "$RUNNER_TEMP/printed.txt"
