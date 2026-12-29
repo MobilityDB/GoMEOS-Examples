@@ -82,7 +82,7 @@ func main() {
 	speedExtent := check.Must(types.TBoxFromText("TBox XT([0, 35),[2020-06-01, 2020-06-05))"))
 	day := check.Must(functions.IntervalIn("1 day", -1))
 	timeOrigin := check.Must(functions.TimestamptzIn("2020-06-01", -1))
-	speedTiles := check.Must(speedExtent.ValueTimeTilesFloat(10, day, 0, timeOrigin, true))
+	speedTiles := check.Must(speedExtent.ValueTimeTilesFloat(10, day, 0, timeOrigin, true, "UTC"))
 
 	zero := check.Must(functions.IntervalIn("0", -1))
 	tripTotals := totals(len(tripTiles), zero)

@@ -1,4 +1,4 @@
-github.com/MobilityDB/GoMEOS v0.2.1-0.20261229121904-49166478a125 h1:LzbjMGkgYAQcRBaRhSqITRLZh4qOZYdfmJOrfKThqts=
-github.com/MobilityDB/GoMEOS v0.2.1-0.20261229121904-49166478a125/go.mod h1:Kw5j+HhHkFq6K5CarjIUPqTIhCUJiCNSB7DI++ryrm8=
+github.com/MobilityDB/GoMEOS v0.2.1-0.20261229204752-aea2e54b33d8 h1:heTTbXc3YmJghlumZqGIeJcbs3mZubZmcNvRiXZRdqc=
+github.com/MobilityDB/GoMEOS v0.2.1-0.20261229204752-aea2e54b33d8/go.mod h1:k+hj+EbBlhp0LLJCmtGUMr49pP3tyjsd4akGXxt0muc=
 github.com/lib/pq v1.12.3 h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
 github.com/lib/pq v1.12.3/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
