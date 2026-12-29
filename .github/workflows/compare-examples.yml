@@ -43,6 +43,8 @@ jobs:
       CONNINFO: host=localhost port=55432 user=postgres password=postgres dbname=examples sslmode=disable
       PKG_CONFIG_PATH: /usr/local/lib/pkgconfig
       LD_LIBRARY_PATH: /usr/local/lib
+      # Go's module proxy answers a branch as it was some time ago, so main is read from GitHub
+      GOPRIVATE: github.com/MobilityDB/*
 
     steps:
       - name: Name git's default branch
