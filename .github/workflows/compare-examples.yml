@@ -50,6 +50,11 @@ jobs:
       - name: Name git's default branch
         run: git config --global init.defaultBranch main
 
+      # git repacks a repository in the background after a fetch, and the next fetch of a shallow
+      # one, which go get runs at once, fails when files change under it
+      - name: Keep the maintenance of git in the foreground
+        run: git config --global maintenance.autoDetach false
+
       - name: Checkout the examples
         uses: actions/checkout@v7
 
