@@ -52,7 +52,8 @@ func main() {
 	records, _ := berlinmod.ReadTrips(func(trip *types.TGeomPoint) {
 		extent = check.Must(functions.TspatialExtentTransfn(extent, functions.TemporalFromPointer(trip.Pointer())))
 		ps := check.Must(trip.Time())
-		precise := check.Must(functions.TstzspansetTprecision(functions.SpanSetFromPointer(ps.Pointer()), hour, origin))
+		precise := check.Must(functions.TstzspansetTprecision(functions.SpanSetFromPointer(ps.Pointer()), hour, origin,
+			"UTC"))
 		hours = append(hours, types.SpanSetFromPointer(precise.Pointer()))
 		runtime.KeepAlive(trip)
 		runtime.KeepAlive(ps)
