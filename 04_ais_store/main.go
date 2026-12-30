@@ -63,7 +63,8 @@ func main() {
 	check.Must(tx.Exec("SELECT pg_catalog.set_config('search_path', '', false)"))
 
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 
 	fmt.Println("Creating the table in the database")
 	check.Must(tx.Exec("DROP TABLE IF EXISTS public.AISInstants"))

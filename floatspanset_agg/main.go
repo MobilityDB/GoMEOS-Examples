@@ -52,7 +52,8 @@ func main() {
 	startTime := time.Now()
 
 	functions.MeosInitialize()
-	functions.MeosInitializeTimezone("UTC")
+	zone := "UTC"
+	functions.MeosInitializeTimezone(&zone)
 	// The span sets of each group, aggregated once all are read
 	var groups [NumberGroups][]*types.SpanSet
 	// Open the CSV file
