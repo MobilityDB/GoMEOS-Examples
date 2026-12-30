@@ -58,7 +58,8 @@ func main() {
 	check.Must(db.Exec("CREATE TABLE public.AISTrips(MMSI integer PRIMARY KEY, trip public.tgeogpoint)"))
 
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 	fmt.Printf("Accumulating %d instants before sending them to the database\n"+
 		"(one '*' marker every database update)\n", ais.BatchInstants)
 	records, nulls, writes := ais.Stream(func(mmsi int64, trip string) {

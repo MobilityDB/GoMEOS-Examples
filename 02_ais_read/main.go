@@ -42,7 +42,8 @@ const batchRecords = 1000
 
 func main() {
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 
 	records, nulls := ais.Read(func(n int, r ais.Record) {
 		if n%batchRecords != 0 {

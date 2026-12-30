@@ -59,7 +59,8 @@ type trip struct {
 func main() {
 	start := time.Now()
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 
 	// The trips in the order they first appear
 	var trips []*trip

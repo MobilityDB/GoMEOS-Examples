@@ -39,7 +39,8 @@ import (
 
 func main() {
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 
 	srs := "EPSG:4326"
 	for i, value := range []struct{ title, wkt string }{

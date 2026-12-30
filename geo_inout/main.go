@@ -44,7 +44,8 @@ func same(a, b *types.Geo) bool {
 func main() {
 	// Initialize MEOS
 	functions.MeosInitialize()
-	functions.MeosInitializeTimezone("UTC")
+	zone := "UTC"
+	functions.MeosInitializeTimezone(&zone)
 
 	// Input geometries in WKT format
 	pointWKT := "POINT(1 1)"

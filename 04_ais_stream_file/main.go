@@ -41,7 +41,8 @@ import (
 func main() {
 	file := check.Must(os.Create("data/ais_trips_new.csv"))
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 	fmt.Printf("Accumulating %d instants before sending them to the output file\n"+
 		"(one '*' marker every output file update)\n", ais.BatchInstants)
 	records, nulls, writes := ais.Stream(func(mmsi int64, trip string) {

@@ -59,7 +59,8 @@ func main() {
 
 	// Initialize MEOS
 	functions.MeosInitialize()
-	functions.MeosInitializeTimezone("UTC")
+	zone := "UTC"
+	functions.MeosInitializeTimezone(&zone)
 
 	// Open the input CSV file
 	file, err := os.Open("data/berlinmod_trips.csv")

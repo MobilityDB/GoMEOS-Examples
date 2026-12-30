@@ -42,7 +42,8 @@ import (
 func main() {
 	start := time.Now()
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 
 	hour := check.Must(functions.IntervalIn("1 hour", -1))
 	origin := check.Must(functions.TimestamptzIn("2020-06-01", -1))

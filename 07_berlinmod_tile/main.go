@@ -71,7 +71,8 @@ func span(s *types.Span) string {
 func main() {
 	start := time.Now()
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 
 	// The spatial tiles of the trips
 	tripExtent := check.Must(types.STBoxFromText(

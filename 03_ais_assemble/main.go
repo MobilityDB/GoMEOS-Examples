@@ -63,7 +63,8 @@ func text(temp *types.Temporal) string {
 func main() {
 	start := time.Now()
 	check.Ok(functions.MeosInitialize())
-	check.Ok(functions.MeosInitializeTimezone("UTC"))
+	zone := "UTC"
+	check.Ok(functions.MeosInitializeTimezone(&zone))
 
 	// The ships in the order they first appear
 	var ships []*ship
