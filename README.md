@@ -22,11 +22,17 @@ folder has the name of its C program, and its program prints and writes the same
 The folder `internal` holds what several programs share: the readers of the AIS and BerlinMOD
 files and the check of an error.
 
-## Notebook
+## Notebooks
 
-[Getting started](./notebooks/01-getting-started.ipynb) reads a moving point, computes its length and
-its speed, moves it in time and clips it to a polygon. It runs in Jupyter on the kernel
-[GoNB](https://github.com/janpfeifer/gonb), with MEOS installed as below:
+| Notebook | What it does |
+|---|---|
+| [Getting started](./notebooks/01-getting-started.ipynb) | Reads a moving point, computes its length and its speed, moves it in time and clips it to a polygon |
+| [The trips of ships](./notebooks/02-ais.ipynb) | Assembles AIS records into trips, draws them and stores them in a MobilityDB database |
+| [The trips of cars in Brussels](./notebooks/03-berlinmod.ipynb) | Draws BerlinMOD trips, clips them to the communes, simplifies them, counts them by the hour and splits them into tiles |
+
+They run in Jupyter on the kernel [GoNB](https://github.com/janpfeifer/gonb), with MEOS installed as
+below, and read the data of a clone of MobilityDB beside this repository, or in the folder that the
+environment variable `MEOS_EXAMPLES` names:
 
 ```shell
 go install github.com/janpfeifer/gonb@v0.11.5
@@ -34,7 +40,7 @@ go install golang.org/x/tools/cmd/goimports@v0.54.0
 go install golang.org/x/tools/gopls@v0.25.0
 export PATH="$(go env GOPATH)/bin:$PATH"
 gonb --install
-jupyter lab notebooks/01-getting-started.ipynb
+jupyter lab notebooks
 ```
 
 ## Running a program
